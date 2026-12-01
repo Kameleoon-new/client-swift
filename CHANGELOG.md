@@ -2,6 +2,8 @@
 All notable changes to this project will be documented in this file.
 
 ## 4.30.0 - 2026-11-23
+> [!CAUTION]
+> This is the last version of the SDK published to CocoaPods. The CocoaPods trunk is [switching to read-only mode](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) (planned for December 2, 2026) and no longer accepts new versions, including new versions of existing pods. Version **4.30.0** and earlier remain installable with CocoaPods. To receive later versions, switch to [Swift Package Manager](https://developers.kameleoon.com/feature-management-and-experimentation/mobile-sdks/ios-sdk).
 ### Features
 * Added the "greater than or equal to" (`>=`) and "less than or equal to" (`<=`) operators to the following targeting conditions:
   - App version
