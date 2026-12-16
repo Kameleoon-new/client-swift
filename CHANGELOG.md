@@ -1,6 +1,32 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 4.31.0 - 2026-12-16
+
+> [!CAUTION]
+> This version is not published to CocoaPods. The CocoaPods trunk [switched to read-only mode](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) on December 2, 2026 and no longer accepts new versions, including new versions of existing pods. Version **4.30.0** is the last one available on CocoaPods; it and earlier versions remain installable. To use this version and later ones, switch to [Swift Package Manager](https://developers.kameleoon.com/feature-management-and-experimentation/mobile-sdks/ios-sdk).
+
+> [!WARNING]
+> If you are upgrading from version **4.30.0** or earlier and provide a default data file with the `defaultDataFile` parameter, replace it with a data file of version 4, available at `https://sdk-config.kameleoon.eu/v4/<siteCode>`. A data file of an earlier version is ignored.
+
+### Features
+
+- Switched to version 4 of the SDK configuration, where the targeting conditions of a segment form a tree of nested `AND` / `OR` groups.
+  - A configuration of an earlier version is not supported. If you provide a default data file with the `defaultDataFile` parameter, replace it with a data file of version 4: a data file of an earlier version is ignored.
+  - A configuration stored on the device by an earlier SDK version is discarded for the same reason. On the first launch after the update, the SDK is ready only when a new configuration is fetched, or at once if a default data file of version 4 is provided.
+- Reduced the default configuration refresh interval (`refreshIntervalMinute` / `refresh_interval_minute`) from 60 to 5 minutes.
+- Added a new [`getRemoteVisitorData`](https://docs.kameleoon.com/developer-docs/sdks/mobile-sdks/ios-sdk#getremotevisitordata) overload with the `fetchPolicy` parameter. It allows skipping the request to the Data API when remote visitor data was already fetched for the visitor. A skipped call returns an empty array. The filter is not taken into account: a call is skipped even if the visitor's previous fetch used another filter. The `async` `getRemoteVisitorData` method has the same `fetchPolicy` parameter, `.always` by default. Available policies:
+  - `Types.FetchPolicy.always`: fetches on every call, as the other overloads do.
+  - `Types.FetchPolicy.perSession`: fetches once per visitor session. A new session starts after 30 minutes without activity.
+  - `Types.FetchPolicy.maxAge(seconds:)`: fetches only if the previous fetch in the current session is older than the given `TimeInterval`, in seconds.
+- Raised `IPHONEOS_DEPLOYMENT_TARGET` from 12.0 to 15.0: starting April 2027, apps uploaded to App Store Connect must [target iOS 15 or later](https://developer.apple.com/app-store/submitting/).
+
+### Bug fixes
+
+- Fixed an issue where an excluded targeting condition was met when its type was unknown to the SDK or its parameters were invalid (for example, an operator unknown to the SDK). Such a condition is now never met.
+- Fixed an issue where an excluded targeting condition was met when the SDK could not evaluate it. This applies to a condition with an invalid value (for example, an invalid regular expression), and to a condition that refers to a segment or a feature flag that cannot itself be evaluated. Such a condition is now not met when the value or the reference is needed for the visitor.
+- Fixed an issue where the **Exclusive Campaign** targeting condition was not met for a visitor who had already been assigned a variation of the experiment being evaluated.
+
 ## 4.30.0 - 2026-11-23
 > [!CAUTION]
 > This is the last version of the SDK published to CocoaPods. The CocoaPods trunk is [switching to read-only mode](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) (planned for December 2, 2026) and no longer accepts new versions, including new versions of existing pods. Version **4.30.0** and earlier remain installable with CocoaPods. To receive later versions, switch to [Swift Package Manager](https://developers.kameleoon.com/feature-management-and-experimentation/mobile-sdks/ios-sdk).
